@@ -25,7 +25,7 @@ public class MainConfigV1 extends ConfigTemplate {
     }
 
     public static MainConfigV1 load() {
-        MainConfigV1 config = loadConfig(xyz.nikitacartes.glowingeyeblossom.config.MainConfigV1.class, "main.conf");
+        MainConfigV1 config = loadConfig(MainConfigV1.class, "main.conf");
         if (config == null) {
             config = new MainConfigV1();
             config.save();
