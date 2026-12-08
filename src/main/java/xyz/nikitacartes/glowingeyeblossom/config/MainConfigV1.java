@@ -29,8 +29,41 @@ public class MainConfigV1 extends ConfigTemplate {
         if (config == null) {
             config = new MainConfigV1();
             config.save();
+            return config;
+        }
+        if (config.clamp()) {
+            config.save();
         }
         return config;
+    }
+
+    private static int clamp(int value) {
+        return Math.max(0, Math.min(15, value));
+    }
+
+    private boolean clamp() {
+        boolean changed = false;
+        int clamped = clamp(openEyeblossomBrightness);
+        if (clamped != openEyeblossomBrightness) {
+            openEyeblossomBrightness = clamped;
+            changed = true;
+        }
+        clamped = clamp(closedEyeblossomBrightness);
+        if (clamped != closedEyeblossomBrightness) {
+            closedEyeblossomBrightness = clamped;
+            changed = true;
+        }
+        clamped = clamp(openEyeblossomFlowerpotBrightness);
+        if (clamped != openEyeblossomFlowerpotBrightness) {
+            openEyeblossomFlowerpotBrightness = clamped;
+            changed = true;
+        }
+        clamped = clamp(closedEyeblossomFlowerpotBrightness);
+        if (clamped != closedEyeblossomFlowerpotBrightness) {
+            closedEyeblossomFlowerpotBrightness = clamped;
+            changed = true;
+        }
+        return changed;
     }
 
     protected String handleTemplate() throws IOException {
